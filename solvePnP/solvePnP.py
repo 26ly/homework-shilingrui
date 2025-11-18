@@ -66,17 +66,15 @@ retval, rvec, tvec = cv2.solvePnP(
 
 
 # 旋转向量转旋转矩阵
-R, _ = cv2.Rodrigues(rvec)
+r_matrix, _ = cv2.Rodrigues(rvec)
 
 print(f"旋转向量 :\n{rvec}")
 print(f"平移向量 ：\n{tvec}")
-print(f"旋转矩阵 ：\n{R}")
+print(f"旋转矩阵 ：\n{r_matrix}")
 
 # 构建4×4变换矩阵
-T = np.eye(4, dtype=np.float32)
-T[:3, :3] = R
-T[:3, 3] = tvec.flatten()
-
-for row in T:
+rt_matrix = np.hstack((r_matrix, tvec)) 
+matrix_44 = np.vstack((rt_matrix, [0, 0, 0, 1]))  
+for row in matrix_44:
     print(f"[{row[0]:<12.6f} {row[1]:<12.6f} {row[2]:<12.6f} {row[3]:<12.6f}]")
 
